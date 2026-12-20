@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}KidTrack · Welcome back{% endblock %}
+{% block page %}login{% endblock %}
+
+{% block body %}
+<main class="auth">
+    <section class="auth-card">
+        <div class="brand"><i data-lucide="shield-check"></i>KidTrack</div>
+        <h1>Welcome back</h1>
+        <p class="muted">Log in to your KidTrack account.</p>
+
+        <form id="auth-form" method="POST">
+            {% csrf_token %}
+
+            {% if error %}
+                <p class="err">{{ error }}</p>
+            {% endif %}
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+
+            <button class="btn primary block" type="submit">Log in</button>
+        </form>
+
+        <p class="auth-foot">
+            <a href="/auth/forgot/">Forgot password?</a> ·
+            <a href="/auth/register/">Create account</a>
+        </p>
+    </section>
+</main>
+{% endblock %}

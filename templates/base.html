@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}KidTrack{% endblock %}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+<link rel="stylesheet" href="{% static 'css/layout.css' %}">
+<link rel="stylesheet" href="{% static 'css/components.css' %}">
+<script>document.documentElement.dataset.theme=localStorage.getItem('kt_theme')||'light'</script>
+</head>
+<body data-role="{% block role %}{% endblock %}" data-page="{% block page %}{% endblock %}">
+{% block body %}<div id="app"><main id="view" tabindex="-1"></main></div>{% endblock %}
+<form id="logout-form" method="POST" action="/auth/logout/" hidden>
+    {% csrf_token %}
+</form>
+<div id="toasts" aria-live="polite"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+<script>window.KIDTRACK_API_BASE_URL='/api/v1';window.KIDTRACK_USE_MOCK=true;</script>
+<script type="module" src="{% static 'js/main.js' %}"></script>
+</body></html>

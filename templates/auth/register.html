@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}KidTrack · Create your account{% endblock %}
+{% block page %}register{% endblock %}
+
+{% block body %}
+<main class="auth">
+    <section class="auth-card">
+        <div class="brand"><i data-lucide="shield-check"></i>KidTrack</div>
+        <h1>Create your account</h1>
+        <p class="muted">Start protecting what matters most.</p>
+
+        <form id="auth-form" method="POST">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" name="name" type="text" value="{{ name|default:'' }}" required>
+                <small class="err">{{ errors.name }}</small>
+            </div>
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" value="{{ email|default:'' }}" required>
+                <small class="err">{{ errors.email }}</small>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" required>
+                <small class="err">{{ errors.password }}</small>
+            </div>
+
+            <div class="field">
+                <label for="confirm">Confirm password</label>
+                <input id="confirm" name="confirm" type="password" required>
+                <small class="err">{{ errors.confirm }}</small>
+            </div>
+
+            <div class="field check">
+                <label>
+                    <input type="checkbox" name="terms" required>
+                    I agree to the Terms and Privacy Policy
+                </label>
+                <small class="err">{{ errors.terms }}</small>
+            </div>
+
+            <button class="btn primary block" type="submit">Create account</button>
+        </form>
+
+        <p class="auth-foot">
+            <a href="/auth/login/">Already have an account? Log in</a>
+        </p>
+    </section>
+</main>
+{% endblock %}

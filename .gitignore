@@ -21,3 +21,8 @@ staticfiles/
 
 # IDE
 .vscode/
+
+# Backup files
+*_backup.py
+# Nested duplicate project
+templates/kidtrack/
