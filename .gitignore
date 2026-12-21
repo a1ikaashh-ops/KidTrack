@@ -26,3 +26,4 @@ staticfiles/
 *_backup.py
 # Nested duplicate project
 templates/kidtrack/
+frontend/templates/kidtrack/
