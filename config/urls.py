@@ -35,15 +35,12 @@ urlpatterns = [
 ]
 
 for prefix, pages in PAGES.items():
-    folder = "admin" if prefix == "admin-panel" else prefix
-
     for page in pages:
         urlpatterns.append(
             path(
                 f"{prefix}/{page}/",
-                TemplateView.as_view(
-                    template_name=f"{folder}/{page}.html"
-                ),
+                views.role_page,
+                {"role": prefix, "page": page},
                 name=f"{prefix}-{page}",
             )
         )

@@ -1,8 +1,11 @@
+from .models import UserProfile
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.shortcuts import render, redirect
+from django.http import HttpResponseForbidden
+from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 
 User = get_user_model()
@@ -69,7 +72,10 @@ def register_view(request):
             first_name=name,
             password=password,
         )
-
+        UserProfile.objects.create(
+            user=user,
+            role="parent"
+        )
         login(request, user)
         return redirect("parent-overview")
 
@@ -80,3 +86,28 @@ def register_view(request):
 def logout_view(request):
     logout(request)
     return redirect("auth-login")
+@login_required(login_url="auth-login")
+def role_page(request, role, page):
+
+    if role == "admin-panel":
+        if not request.user.is_staff:
+            return HttpResponseForbidden(
+                "Access denied."
+            )
+
+        folder = "admin"
+
+    else:
+        profile = getattr(request.user, "profile", None)
+
+        if profile is None or profile.role != role:
+            return HttpResponseForbidden(
+                "Access denied."
+            )
+
+        folder = role
+
+    return render(
+        request,
+        f"{folder}/{page}.html"
+    )
